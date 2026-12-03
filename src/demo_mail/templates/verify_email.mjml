@@ -1,0 +1,20 @@
+<mjml>
+  <mj-body background-color="#f4f4f5">
+    <mj-section background-color="#ffffff" border-radius="8px" padding="32px 24px">
+      <mj-column>
+        <mj-text font-size="22px" color="#18181b" font-family="Arial, sans-serif">
+          Подтверждение почты
+        </mj-text>
+        <mj-text font-size="16px" line-height="24px" color="#3f3f46" font-family="Arial, sans-serif">
+          Здравствуйте, {{ login }}. Подтвердите адрес, чтобы пользоваться аккаунтом.
+        </mj-text>
+        <mj-button background-color="#18181b" color="#ffffff" href="{{ confirm_url }}" font-size="16px" font-family="Arial, sans-serif">
+          Подтвердить почту
+        </mj-button>
+        <mj-text font-size="13px" line-height="20px" color="#71717a" font-family="Arial, sans-serif">
+          Если кнопка не открывается, скопируйте ссылку: {{ confirm_url }}
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

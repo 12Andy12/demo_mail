@@ -1,0 +1,31 @@
+# Воркер писем. Брокер живёт в compose API (сеть broker) и должен быть запущен раньше.
+# SMTP берётся из .env.
+#
+#   docker compose up -d --build
+
+services:
+  mail:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+    networks:
+      - broker
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3)",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+networks:
+  broker:
+    name: broker
+    external: true
